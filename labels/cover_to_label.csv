@@ -1,0 +1,51 @@
+clip_id,clip,match_id,period,frame,team_id,player_id,role,role_group,block,label,notes
+C01,clips/cover/C01.gif,1996435,1,1518,866,973078,LB,FB,low_block,covered,goalmouth scramble; defender on the ball inside the lane by t+2
+C02,clips/cover/C02.gif,2007721,1,10901,870,34423,RWB,WB,low_block,covered,defender slides into the RWB channel and tracks the runner
+C03,clips/cover/C03.gif,1899585,2,57754,4177,31147,CB,CB,low_block,covered,narrow lane; both neighbours stay tight
+C04,clips/cover/C04.gif,2017461,2,41337,4177,51667,RCB,CB,low_block,covered,defenders on the lane edge; ball stays outside
+C05,clips/cover/C05.gif,2006229,1,24961,1804,808580,RWB,WB,low_block,uncovered,nobody enters the space behind the RWB
+C06,clips/cover/C06.gif,2007721,2,48134,4177,31147,LCB,CB,medium_block,covered,gap stays about 9 to 12 m
+C07,clips/cover/C07.gif,2017461,2,56111,868,51685,LCB,CB,medium_block,covered,defender inside the lane from t+2
+C08,clips/cover/C08.gif,1886347,2,40250,1805,51649,LCB,CB,low_block,covered,several defenders in the lane as the ball arrives
+C09,clips/cover/C09.gif,1874553,2,33220,866,26766,RCB,CB,low_block,uncovered,space behind the RCB stays empty
+C10,clips/cover/C10.gif,1925299,1,29830,871,809166,RCB,CB,low_block,covered,two defenders inside the lane at t+3
+C11,clips/cover/C11.gif,2013725,1,4882,869,18573,LWB,WB,medium_block,uncovered,channel behind the LWB empty; no threat there
+C12,clips/cover/C12.gif,2010085,1,19325,870,51683,LWB,WB,medium_block,covered,wide CB holds about 14 m from the touchline
+C13,clips/cover/C13.gif,1959846,2,52207,1803,957737,LCB,CB,medium_block,covered,two defenders inside the lane
+C14,clips/cover/C14.gif,1874553,1,7093,1802,69111,RCB,CB,medium_block,uncovered,neighbours stay about 21 m apart; nobody drops in
+C15,clips/cover/C15.gif,2011166,1,29234,868,50977,RB,FB,low_block,uncovered,channel empty; CB stays central
+C16,clips/cover/C16.gif,1996435,1,2237,866,973078,LB,FB,low_block,uncovered,channel empty; attacker near its edge
+C17,clips/cover/C17.gif,2006229,2,37128,2380,9520,LCB,CB,medium_block,covered,two defenders inside the lane
+C18,clips/cover/C18.gif,2010085,1,14278,2380,9520,LCB,CB,medium_block,covered,"defender inside the lane, neighbours on its edges"
+C19,clips/cover/C19.gif,1996435,1,11166,869,998256,LCB,CB,low_block,unclear,"lane runs to the touchline, no threat, mostly extrapolated by t+3"
+C20,clips/cover/C20.gif,1927964,1,20408,867,51028,LWB,WB,low_block,uncovered,"channel empty, CB about 22 m from the touchline"
+C21,clips/cover/C21.gif,1925299,1,4455,871,560989,LCB,CB,low_block,covered,narrow lane; neighbours on its edges marking attackers
+C22,clips/cover/C22.gif,1874553,2,37847,1802,69111,RCB,CB,low_block,covered,defender inside the lane
+C23,clips/cover/C23.gif,2010085,1,15403,870,51683,LWB,WB,low_block,uncovered,channel empty; CB about 30 m from the touchline
+C24,clips/cover/C24.gif,1874553,1,5026,866,23925,LB,FB,medium_block,covered,defenders inside the channel near the ball
+C25,clips/cover/C25.gif,1953632,2,31758,870,51039,LWB,WB,medium_block,covered,defender inside the channel at t+2 and t+3
+C26,clips/cover/C26.gif,2011166,1,24077,867,51028,LB,FB,low_block,uncovered,channel empty
+C27,clips/cover/C27.gif,2006229,1,8897,1804,51014,LWB,WB,low_block,covered,CB holds about 15 m from the touchline
+C28,clips/cover/C28.gif,1953632,2,35159,2380,51051,RB,FB,medium_block,covered,defender inside the channel
+C29,clips/cover/C29.gif,2007448,1,7205,871,26920,LB,FB,low_block,uncovered,channel empty
+C30,clips/cover/C30.gif,2007448,2,37226,1802,965697,RCB,CB,low_block,covered,two defenders inside the lane
+C31,clips/cover/C31.gif,2006363,1,28677,870,23930,RB,FB,medium_block,covered,"two defenders inside the channel, one on the ball"
+C32,clips/cover/C32.gif,1996435,2,31034,866,973078,LB,FB,low_block,covered,defender inside the channel
+C33,clips/cover/C33.gif,1959846,1,15974,1803,957737,LCB,CB,low_block,covered,defenders inside the lane with the attackers
+C34,clips/cover/C34.gif,1986691,2,53290,4177,33697,LCB,CB,medium_block,covered,defender inside the lane
+C35,clips/cover/C35.gif,1899585,2,57439,4177,31147,CB,CB,low_block,covered,narrow lane; neighbours on its edges
+C36,clips/cover/C36.gif,1925299,1,2721,871,50982,LB,FB,medium_block,covered,CB holds about 16 m from the touchline
+C37,clips/cover/C37.gif,2007448,1,17171,871,26920,LB,FB,medium_block,uncovered,channel empty; ball on the far side
+C38,clips/cover/C38.gif,1886347,1,18118,1805,50983,RB,FB,low_block,covered,CB moves out into the channel
+C39,clips/cover/C39.gif,2016236,1,22198,1803,795520,RB,FB,low_block,uncovered,channel empty
+C40,clips/cover/C40.gif,1925299,2,32008,1802,560983,LB,FB,low_block,uncovered,unmarked attacker inside the channel
+C41,clips/cover/C41.gif,2006363,1,6747,870,10549,RCB,CB,low_block,covered,several defenders inside the lane
+C42,clips/cover/C42.gif,1996435,2,36635,866,51005,RB,FB,low_block,uncovered,channel empty
+C43,clips/cover/C43.gif,1959846,2,50454,868,51013,RCB,CB,low_block,uncovered,lane to the touchline empty
+C44,clips/cover/C44.gif,1925299,2,38359,871,809166,RCB,CB,low_block,covered,tight lane; neighbours on its edges
+C45,clips/cover/C45.gif,2015213,2,57942,4177,33697,LCB,CB,medium_block,covered,three defenders inside the lane
+C46,clips/cover/C46.gif,2006363,2,44970,870,923863,RB,FB,medium_block,covered,defender beside the carrier as the ball reaches the channel
+C47,clips/cover/C47.gif,2017461,2,68811,4177,51667,RCB,CB,low_block,covered,defenders inside the lane as the ball enters
+C48,clips/cover/C48.gif,1874553,2,52729,866,26766,RCB,CB,low_block,covered,tiny lane; neighbours tight
+C49,clips/cover/C49.gif,2007448,2,30654,871,560989,RCB,CB,low_block,covered,two defenders inside the lane
+C50,clips/cover/C50.gif,2006229,2,28614,1804,808580,RWB,WB,medium_block,covered,wide CB slides into the channel

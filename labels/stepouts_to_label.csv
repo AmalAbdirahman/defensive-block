@@ -1,0 +1,51 @@
+clip_id,clip,match_id,period,frame,team_id,player_id,role,role_group,block,is_real,notes
+S01,clips/S01.gif,1874553,2,52729,866,26766,RCB,CB,low_block,1,goalmouth scramble; steps out of six-yard box with the ball
+S02,clips/S02.gif,1874553,2,33220,866,26766,RCB,CB,low_block,1,tracks ball carrier up the touchline about 4 m
+S03,clips/S03.gif,1874553,2,31551,1802,560983,RB,FB,low_block,1,presses ball carrier near byline
+S04,clips/S04.gif,2006229,1,16366,1804,808580,RWB,WB,medium_block,1,follows winger up the touchline
+S05,clips/S05.gif,2007448,1,24984,871,458606,LCB,CB,medium_block,1,starts behind line; moves about 4 m to ball
+S06,clips/S06.gif,1959846,1,7968,868,51013,RCB,CB,low_block,1,steps to ball at edge of box
+S07,clips/S07.gif,1953632,2,44921,2380,11891,LB,FB,low_block,1,presses wide ball carrier
+S08,clips/S08.gif,2007448,2,30654,871,560989,RCB,CB,low_block,0,start position extrapolated; own move about 1-2 m once detected; line dropping
+S09,clips/S09.gif,1959846,1,27798,1803,51008,RCB,CB,medium_block,1,presses ball carrier near halfway; start extrapolated
+S10,clips/S10.gif,1996435,2,35854,866,973078,LB,FB,low_block,1,short step to engage then drops back
+S11,clips/S11.gif,1996435,1,1324,866,51005,RB,FB,low_block,1,about 5 m to ball carrier on touchline
+S12,clips/S12.gif,1986691,2,33156,2902,795523,RB,FB,low_block,1,follows attacker forward; start extrapolated
+S13,clips/S13.gif,2015213,1,27216,4177,33697,LCB,CB,medium_block,0,tracking artefact: extrapolated start snaps forward; he is actually retreating with the line
+S14,clips/S14.gif,2016236,1,8071,866,51005,RB,FB,medium_block,0,gain mostly from extrapolated start; holds while line drops
+S15,clips/S15.gif,1874553,2,33393,866,23925,LB,FB,low_block,1,steps to attacker then wide to ball
+S16,clips/S16.gif,2007448,2,37226,1802,965697,RCB,CB,low_block,1,about 5 m to ball carrier
+S17,clips/S17.gif,1925299,1,4455,871,560989,LCB,CB,low_block,1,follows dropping forward away from goal
+S18,clips/S18.gif,1959846,2,58321,1803,957737,LCB,CB,low_block,1,presses ball at box edge in crowd
+S19,clips/S19.gif,1953632,1,6063,870,23930,RWB,WB,low_block,0,small own move (under 2 m); line drops past him
+S20,clips/S20.gif,2006229,2,37128,2380,9520,LCB,CB,medium_block,1,about 8 m press on ball
+S21,clips/S21.gif,1996436,2,45602,4177,133498,LB,FB,low_block,1,follows attacker up and wide; wins ball
+S22,clips/S22.gif,1886347,2,40250,1805,51649,LCB,CB,low_block,1,moves to ball near byline in crowd
+S23,clips/S23.gif,2006363,1,17138,870,795511,LB,FB,low_block,1,presses ball carrier wide
+S24,clips/S24.gif,2007448,1,7205,871,26920,LB,FB,low_block,1,steady move to ball zone; start extrapolated
+S25,clips/S25.gif,1925299,1,20777,1802,51043,RB,FB,medium_block,1,tracks attacker along touchline about 7 m
+S26,clips/S26.gif,2006363,1,20447,870,795510,LCB,CB,medium_block,1,follows attacker toward ball; start extrapolated but clear
+S27,clips/S27.gif,2006363,2,44465,868,50977,RB,FB,low_block,1,tight on ball carrier at byline; small movement (about 3 m)
+S28,clips/S28.gif,1925299,2,32008,1802,560983,LB,FB,low_block,1,shadows wide ball carrier about 10 m
+S29,clips/S29.gif,2015213,2,57942,4177,33697,LCB,CB,medium_block,1,from behind line to ball carrier; line also dropping
+S30,clips/S30.gif,2006363,2,32112,870,795511,LB,FB,low_block,1,about 6 m to ball carrier
+S31,clips/S31.gif,2015213,2,63939,1803,23883,RCB,CB,low_block,1,engages ball carrier on touchline; about 3 m own move while line drops
+S32,clips/S32.gif,2006363,2,44984,870,10549,RCB,CB,medium_block,1,presses ball carrier then holds
+S33,clips/S33.gif,1996435,1,11166,869,998256,LCB,CB,low_block,0,about 3 m in crowded box; not clearly purposeful
+S34,clips/S34.gif,2007721,1,23741,870,51683,LWB,WB,low_block,1,runs up from corner after ball; start extrapolated
+S35,clips/S35.gif,2015213,1,8084,1803,23922,LB,FB,medium_block,1,presses ball near halfway touchline
+S36,clips/S36.gif,1899585,2,57754,4177,31147,CB,CB,low_block,1,steps to ball at box edge
+S37,clips/S37.gif,2006229,2,32963,2380,9520,LCB,CB,low_block,1,about 6 m to ball and attacker
+S38,clips/S38.gif,1925299,1,2721,871,50982,LB,FB,medium_block,1,presses ball on touchline
+S39,clips/S39.gif,1874553,2,43241,1802,69111,RCB,CB,medium_block,1,engages ball carrier; most of the gain from extrapolated start
+S40,clips/S40.gif,1874553,1,7093,1802,69111,RCB,CB,medium_block,1,about 6 m to ball carrier
+S41,clips/S41.gif,2007448,1,3424,871,560989,RCB,CB,medium_block,0,small own move; mostly line dropping while he holds on winger
+S42,clips/S42.gif,1927964,1,21197,2902,51664,LB,FB,low_block,1,moves up to ball near touchline
+S43,clips/S43.gif,2006229,1,24961,1804,808580,RWB,WB,low_block,1,follows ball carrier out of corner
+S44,clips/S44.gif,1927964,2,53926,867,51017,RWB,WB,medium_block,1,pushes up the wing with his man; line also moving up
+S45,clips/S45.gif,1959846,2,46787,868,9175,LCB,CB,medium_block,1,presses ball carrier near halfway; start extrapolated
+S46,clips/S46.gif,1996435,2,36635,866,51005,RB,FB,low_block,1,clear run along touchline after ball
+S47,clips/S47.gif,1996436,2,55063,1804,51006,RCB,CB,low_block,0,half own move from extrapolated start; half line drop
+S48,clips/S48.gif,2007721,2,32430,4177,51667,RCB,CB,low_block,1,about 5 m to ball carrier
+S49,clips/S49.gif,2006229,2,29603,2380,11891,LB,FB,medium_block,1,strong move to ball on touchline
+S50,clips/S50.gif,1996435,2,31034,866,973078,LB,FB,low_block,1,presses ball carrier near touchline

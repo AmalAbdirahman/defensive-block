@@ -1,0 +1,53 @@
+{
+ "source": "calibration split of labels/cover_to_label.csv",
+ "branches": {
+  "CB": {
+   "n_clips": 10,
+   "n_unclear": 0,
+   "n_used": 10,
+   "correct": 9,
+   "agreement": 0.9,
+   "tied_interval_m": [
+    24.5,
+    34.5
+   ],
+   "clip_ids": [
+    "C06",
+    "C08",
+    "C14",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C30",
+    "C33",
+    "C48"
+   ]
+  },
+  "FB": {
+   "n_clips": 10,
+   "n_unclear": 0,
+   "n_used": 10,
+   "correct": 9,
+   "agreement": 0.9,
+   "tied_interval_m": [
+    10.670000000000002,
+    14.120000000000001
+   ],
+   "clip_ids": [
+    "C02",
+    "C11",
+    "C15",
+    "C16",
+    "C20",
+    "C26",
+    "C28",
+    "C37",
+    "C42",
+    "C50"
+   ]
+  }
+ },
+ "w_cb": 29.5,
+ "w_fb": 12.4
+}

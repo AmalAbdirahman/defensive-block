@@ -1,0 +1,20 @@
+# Raw SkillCorner data: never committed, fetched by scripts/download_data.py
+data/
+
+# Derived outputs and rendered clips (rebuilt from data/)
+outputs/
+labels/clips/
+figures/fig1_candidates/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# IDE
+.idea/
+.vscode/

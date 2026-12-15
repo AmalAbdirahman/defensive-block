@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "defensive_block"
+version = "0.1.0"
+description = "Back-line step-outs, cover and outcomes in settled defensive blocks from SkillCorner broadcast tracking."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "mplsoccer>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jupyter>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
