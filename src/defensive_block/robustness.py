@@ -121,16 +121,10 @@ def cell_summary(core: pd.DataFrame, expo: pd.DataFrame | None = None) -> dict:
     return s
 
 
-def logistic(df: pd.DataFrame, iters: int = 50) -> dict:
-    """Logistic regression of exploited on CB (vs FB/WB) and medium block (vs low), non-disrupted rows only.
-    Newton-Raphson in numpy. Returns log-odds coefficients; NaN if it does not converge or separates."""
-    d = df[~_as_bool(df.disrupted)]
-    if d.empty:
-        return dict(intercept=np.nan, CB=np.nan, medium_block=np.nan)
-    X = np.column_stack([np.ones(len(d)), (d.role_group == "CB").to_numpy(float),
-                         (d.block == "medium_block").to_numpy(float)])
-    y = d.outcome.eq("exploited").to_numpy(float)
-    b = np.zeros(3)
+def fit_logit(X: np.ndarray, y: np.ndarray, iters: int = 50) -> np.ndarray | None:
+    """Unweighted logistic regression by Newton-Raphson in numpy. Returns the coefficients, or None if the fit
+    fails, does not converge to finite values, or separates (any |coefficient| > 15)."""
+    b = np.zeros(X.shape[1])
     for _ in range(iters):
         p = 1 / (1 + np.exp(-X @ b))
         W = p * (1 - p)
@@ -138,13 +132,26 @@ def logistic(df: pd.DataFrame, iters: int = 50) -> dict:
         try:
             step = np.linalg.solve(H, X.T @ (y - p))
         except np.linalg.LinAlgError:
-            return dict(intercept=np.nan, CB=np.nan, medium_block=np.nan)
+            return None
         b = b + step
         if np.max(np.abs(step)) < 1e-8:
             break
     if not np.all(np.isfinite(b)) or np.max(np.abs(b)) > 15:
-        return dict(intercept=np.nan, CB=np.nan, medium_block=np.nan)
-    return dict(intercept=b[0], CB=b[1], medium_block=b[2])
+        return None
+    return b
+
+
+def logistic(df: pd.DataFrame, iters: int = 50) -> dict:
+    """Logistic regression of exploited on CB (vs FB/WB) and medium block (vs low), non-disrupted rows only.
+    Returns log-odds coefficients; NaN if the fit fails or separates."""
+    d = df[~_as_bool(df.disrupted)]
+    names = ["intercept", "CB", "medium_block"]
+    if d.empty:
+        return dict.fromkeys(names, np.nan)
+    X = np.column_stack([np.ones(len(d)), (d.role_group == "CB").to_numpy(float),
+                         (d.block == "medium_block").to_numpy(float)])
+    b = fit_logit(X, d.outcome.eq("exploited").to_numpy(float), iters)
+    return dict.fromkeys(names, np.nan) if b is None else dict(zip(names, b))
 
 
 # ---------------------------------------------------------------- resampling

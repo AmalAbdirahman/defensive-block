@@ -118,3 +118,44 @@ def outcomes(step_outs: pd.DataFrame, tracking: pd.DataFrame, events: pd.DataFra
             oc, f, why = "held_or_recycled", np.nan, None
         rows.append({**r, "outcome": oc, "outcome_frame": f, "outcome_reason": why})
     return pd.DataFrame(rows, columns=list(so.columns) + ["outcome", "outcome_frame", "outcome_reason"])
+
+
+def stepout_type(step_outs: pd.DataFrame, tracking, press_m: float = 5.0, closing_ms: float = 2.0,
+                 lag_s: float = 0.5, smooth_frames: int = 5, fps: int = FPS) -> pd.DataFrame:
+    """Press or mark at the step-out frame t (pre-registered, spec section 14). Adds to a copy of step_outs:
+
+    dist_to_ball: stepper-to-ball distance (m) at t, raw positions (the ball, not the carrier).
+    closing_speed: (d(t - lag_s) - d(t)) / lag_s (m/s, positive = closing), d on positions smoothed by a centred
+        smooth_frames moving average per object over the frames available.
+    type: 'press' if dist_to_ball <= press_m or closing_speed > closing_ms, else 'mark'; 'unknown' if either
+        quantity is missing.
+    """
+    tr = _cover._index(tracking)
+    lag = int(round(lag_s * fps))
+    half = smooth_frames // 2
+    out = step_outs.copy()
+    dists, closing, kinds = [], [], []
+    for r in out[["player_id", "frame"]].itertuples(index=False):
+        t = int(r.frame)
+        f0, f1 = t - lag - half, t + half
+        win = tr.between(f0, f1)
+        grid = pd.RangeIndex(f0, f1 + 1)
+
+        def pos(pid):
+            o = win[win.player_id == pid].drop_duplicates("frame").set_index("frame")[["x", "y"]].reindex(grid)
+            return o, o.rolling(smooth_frames, center=True, min_periods=1).mean()
+
+        (p_raw, p_s), (b_raw, b_s) = pos(r.player_id), pos(BALL_ID)
+        d_raw = float(np.hypot(*(p_raw.loc[t] - b_raw.loc[t])))
+        d_s = np.hypot(p_s.x - b_s.x, p_s.y - b_s.y)
+        c = float((d_s.loc[t - lag] - d_s.loc[t]) / lag_s)
+        if not (np.isfinite(d_raw) and np.isfinite(c)):
+            kinds.append("unknown")
+        else:
+            kinds.append("press" if d_raw <= press_m or c > closing_ms else "mark")
+        dists.append(d_raw)
+        closing.append(c)
+    out["dist_to_ball"] = dists
+    out["closing_speed"] = closing
+    out["type"] = kinds
+    return out

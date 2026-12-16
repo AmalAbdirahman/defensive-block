@@ -72,6 +72,30 @@ def _detected_share(det_frames: dict, pid, lo: int, hi: int) -> float:
     return (i1 - i0) / n
 
 
+def detected_frames(bl: pd.DataFrame) -> dict:
+    """player_id -> sorted frames in which the player is detected (input to core_visibility)."""
+    return {pid: np.sort(g.frame.to_numpy()) for pid, g in bl.loc[bl.detected, ["player_id", "frame"]].groupby("player_id")}
+
+
+def core_visibility(det_frames: dict, mates: pd.DataFrame, pid, y: float, role_group: str, t: int,
+                    window: tuple[int, int], visibility_min: float = 0.85) -> dict:
+    """The core visibility rule for one (would-be) stepper at frame t.
+
+    mates: the stepper's back-line team-mates at t (frame rows with player_id and y). Adjacent neighbours are the
+    nearest by lateral y (2 for a CB, 1 for an FB or WB). window: (lo, hi) frames, inclusive. Frames missing from
+    tracking count as undetected.
+    """
+    k = NEIGHBOURS[role_group]
+    nb = mates.assign(dy=(mates.y - y).abs()).nsmallest(k, "dy").player_id.tolist()
+    lo, hi = window
+    s_det = _detected_share(det_frames, pid, lo, hi)
+    nb_det = [_detected_share(det_frames, n, lo, hi) for n in nb]
+    nb_min = min(nb_det) if nb_det else np.nan
+    return dict(n_neighbours=len(nb), neighbour_ids=tuple(nb), stepper_det=s_det, neighbour_det_min=nb_min,
+                stepper_visible=s_det >= visibility_min,
+                core_visible=bool(s_det >= visibility_min and len(nb) == k and nb_min >= visibility_min))
+
+
 def step_outs(
     bl: pd.DataFrame,
     threshold: float = 4.0,
@@ -134,10 +158,7 @@ def step_outs(
         return out
 
     keyed = bl.set_index(["team_id", "player_id", "frame"]).sort_index()
-    det_frames = {
-        pid: np.sort(g.frame.to_numpy())
-        for pid, g in bl.loc[bl.detected, ["player_id", "frame"]].groupby("player_id")
-    }
+    det_frames = detected_frames(bl)
     by_frame = {f: g for f, g in bl[bl.frame.isin({f for _, _, f in kept})].groupby("frame")}
 
     rows = []
@@ -147,20 +168,12 @@ def step_outs(
         window = prev[(prev.index >= t - lookback) & (prev.index < t)]
         mates = by_frame[t]
         mates = mates[(mates.team_id == team) & (mates.player_id != pid)]
-        k = NEIGHBOURS[r.role_group]
-        nb = mates.assign(dy=(mates.y - r.y).abs()).nsmallest(k, "dy").player_id.tolist()
-        lo, hi = t + w0, t + w1
-        s_det = _detected_share(det_frames, pid, lo, hi)
-        nb_det = [_detected_share(det_frames, n, lo, hi) for n in nb]
-        nb_min = min(nb_det) if nb_det else np.nan
+        vis = core_visibility(det_frames, mates, pid, r.y, r.role_group, t, (t + w0, t + w1), visibility_min)
         rows.append(
             dict(
                 match_id=r.match_id, team_id=team, player_id=pid, role=r.role, role_group=r.role_group,
                 period=r.period, frame=t, block=r.block, attack_dir=r.attack_dir, x=r.x, y=r.y, depth=r.depth, rel_depth=r.rel_depth,
-                forward_m=r.depth - window.depth.min(), ball_depth=r.ball_depth,
-                n_neighbours=len(nb), neighbour_ids=tuple(nb), stepper_det=s_det, neighbour_det_min=nb_min,
-                stepper_visible=s_det >= visibility_min,
-                core_visible=bool(s_det >= visibility_min and len(nb) == k and nb_min >= visibility_min),
+                forward_m=r.depth - window.depth.min(), ball_depth=r.ball_depth, **vis,
             )
         )
     out = pd.DataFrame(rows, columns=cols).sort_values(["frame", "player_id"]).reset_index(drop=True)

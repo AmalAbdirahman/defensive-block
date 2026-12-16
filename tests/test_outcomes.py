@@ -118,3 +118,33 @@ def test_attacking_possession_through_corridor_exploited():
     m = _ball_through_corridor([att])
     r = outcomes.outcomes(so_table(m, LCB), m.tracking, m.events).iloc[0]
     assert (r.outcome, r.outcome_reason) == ("exploited", "ball_in_corridor")
+
+
+def _lcb_match(ball_x, ball_y=7.0, **kw):
+    # LCB moves from depth 20 to 26 between frames 20 and T (x from -32.5 to -26.5), y = 7.
+    return build_match(N, depth={LCB: ramp(N, 20, T, BASE_DEPTH, 26.0), DM: 35.0}, ball_x=ball_x, ball_y=ball_y, **kw)
+
+
+def test_stepout_type_press_near_ball():
+    m = _lcb_match(ball_x=-24.5)  # 2 m ahead of him at t
+    r = outcomes.stepout_type(so_table(m, LCB), m.tracking).iloc[0]
+    assert abs(r.dist_to_ball - 2.0) < 1e-9 and r.type == "press"
+
+
+def test_stepout_type_press_by_closing_speed():
+    m = _lcb_match(ball_x=-14.5)  # 12 m away at t, but he has been running at the ball at 6 m/s
+    r = outcomes.stepout_type(so_table(m, LCB), m.tracking).iloc[0]
+    assert r.dist_to_ball > 5.0 and r.closing_speed > 2.0 and r.type == "press"
+
+
+def test_stepout_type_mark_when_ball_moves_with_him():
+    m = _lcb_match(ball_x=ramp(N, 20, T, -32.5 + 15.0, -26.5 + 15.0))  # stays 15 m ahead
+    r = outcomes.stepout_type(so_table(m, LCB), m.tracking).iloc[0]
+    assert abs(r.dist_to_ball - 15.0) < 1e-9 and abs(r.closing_speed) < 0.5 and r.type == "mark"
+
+
+def test_stepout_type_unknown_without_ball():
+    m = _lcb_match(ball_x=-24.5)
+    m.tracking = m.tracking[~((m.tracking.player_id == -1) & (m.tracking.frame == T))]
+    r = outcomes.stepout_type(so_table(m, LCB), m.tracking).iloc[0]
+    assert r.type == "unknown"
