@@ -37,19 +37,19 @@ Centre-back step-outs go with more exploitation than holding. Against matched mo
 
 Centre-backs step out less often (5.6 against 12.2 per in-scope player-hour) and none is disrupted within 1.5 s: 0 of 50 (Wilson upper bound 7.1%), against 12.1% (6.4% to 18.4%) for full-backs and wing-backs. Not by hanging back: they step out closer to the ball (median 3.4 m against 5.7 m) and press as often (86.0% against 86.5%), yet disrupt none of those presses (0 of 43, against 17 of 122, 13.9%).
 
-Among non-disrupted step-outs, a centre-back's corridor is exploited in 54.0% of cases against 30.6%, a gap of 23.4 points (6.0 to 39.6). The odds ratio is 2.68 (1.26 to 5.53) controlling for block, and 2.33 (1.21 to 4.80) adding ball depth. The gap appears in low (55.9% against 32.2%) and medium blocks (50.0% against 27.0%).
+Among non-disrupted step-outs, a centre-back's corridor is exploited in 54.0% of cases against 30.6%, a gap of 23.4 points (6.0 to 39.6). The odds ratio is 2.68 (1.26 to 5.53) controlling for block, and 2.33 (1.21 to 4.80) adding ball depth. It holds in low and medium blocks.
 
 ![Figure 2: the role funnel](figures/fig2_role_funnel.png)
 
-Corridor geometry does not explain it: centre-back corridors are narrower (16.0 m against 24.0 m), yet the ball enters them first in 30.0% against 14.5%, and shots or line-breaking passes follow in 12.0% against 4.0%.
+Geometry does not explain it: centre-back corridors are narrower (16.0 m against 24.0 m), yet the ball enters them first more often (30.0% against 14.5%).
 
 ## Robustness
 
-Both role differences hold in all 9 cells of a threshold grid (step-out 3.5 to 5.0 m, forward 2.0 to 3.0 m), 4 camera subsets and 13 leave-one-team-out runs. Intervals use 1,000 match-cluster bootstrap resamples.
+Both role differences hold in all 9 cells of a threshold grid (step-out 3.5 to 5.0 m, forward 2.0 to 3.0 m), 4 camera subsets and 13 leave-one-team-out runs. The visibility rule looks 1.5 s past the step-out; without it, centre-backs are disrupted 1 of 61 times and the exploitation gap is 16.4 points. Intervals use 1,000 match-cluster bootstrap resamples.
 
 ## Exploratory: cover
 
-`cover.cover` asks whether team-mates fill the vacated corridor. It did not validate: a static width threshold called every centre-back step-out covered, and agreement on unseen clips was 21 of 29. Occupied corridors were exploited more (71% against 33%), likely because defenders fill a corridor when the attack heads there.
+`cover.cover` asks whether team-mates fill the vacated corridor. It did not validate: a static width threshold called every centre-back step-out covered, and agreement was 16 of 21 on the unseen clips the final detector keeps. Occupied corridors were exploited more (71% against 33%), likely because defenders fill a corridor when the attack heads there.
 
 ## Limits
 
@@ -74,8 +74,8 @@ pytest -q
 python scripts/check_submission.py
 ```
 
-The report lists every step-out in a match with clock, player, type, disruption and outcome, plus optional clips. `notebooks/03_robustness.ipynb` prints every robustness table.
+The report lists every step-out in a match for video review. `notebooks/03_robustness.ipynb` prints every robustness table.
 
 ## Open source
 
-Dependencies: numpy, pandas, matplotlib and mplsoccer; pytest and jupyter for development. Data: SkillCorner open data (github.com/SkillCorner/opendata). Next step: a pull request to kloppy so its SkillCorner loader preserves `is_detected`, which the visibility rule needs. Roadmap: a validated cover measure and the midfield line. MIT licence (`LICENSE.md`).
+Dependencies: numpy, pandas, matplotlib and mplsoccer; pytest and jupyter for development. Next step: a pull request to kloppy so its SkillCorner loader preserves `is_detected`, which the visibility rule needs. Roadmap: a validated cover measure and the midfield line. MIT licence (`LICENSE.md`).

@@ -70,6 +70,9 @@ def outcomes(step_outs: pd.DataFrame, tracking: pd.DataFrame, events: pd.DataFra
 
     Returns the step-out keys plus outcome ('won_or_backward', 'held_or_recycled', 'exploited'), outcome_frame,
     outcome_reason, decided by the first qualifying event in time; a same-frame tie goes to 'exploited'.
+
+    Known limitation (v0.1): an entry is a frame inside the corridor after a frame outside it, so an off-ball run
+    that is already inside the corridor at its first frame in the window does not count as a run into it.
     """
     so = step_outs[[c for c in _cover.KEY_COLS if c in step_outs.columns]]
     tr = _cover._index(tracking)
@@ -129,6 +132,8 @@ def stepout_type(step_outs: pd.DataFrame, tracking, press_m: float = 5.0, closin
         smooth_frames moving average per object over the frames available.
     type: 'press' if dist_to_ball <= press_m or closing_speed > closing_ms, else 'mark'; 'unknown' if either
         quantity is missing.
+    The centred smoothing window uses frames up to t + smooth_frames // 2 (0.2 s at the defaults), as
+    pre-registered; dist_to_ball itself uses raw positions at t only.
     """
     tr = _cover._index(tracking)
     lag = int(round(lag_s * fps))

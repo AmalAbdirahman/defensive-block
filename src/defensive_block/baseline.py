@@ -94,7 +94,10 @@ def control_corridors(anchors: pd.DataFrame, back_line: pd.DataFrame, det_frames
                       fps: int = FPS) -> pd.DataFrame:
     """One row per anchor and back-line player of the defending team: the step-out key columns (so outcomes.outcomes
     and cover.vacated_corridor accept it), ball_depth, the frozen corridor (branch, y_lo, y_hi, u_max) and the core
-    visibility columns."""
+    visibility columns.
+
+    Asymmetry with real step-outs (as pre-registered): controls get the same core visibility rule but no
+    detected-start check, since a would-be stepper has no movement start to check."""
     det_frames = detected_frames(back_line) if det_frames is None else det_frames
     w0, w1 = int(round(window_s[0] * fps)), int(round(window_s[1] * fps))
     bl = back_line[back_line.role.isin(BACK_LINE_ROLES)]
@@ -161,7 +164,10 @@ def matched_rates(steps: pd.DataFrame, ctrls: pd.DataFrame, strata=STRATA) -> di
 
 
 def logit_terms(df: pd.DataFrame) -> dict:
-    """exploited ~ step_out + cb + step_out x cb + medium_block + ball_depth, unweighted (spec section 12)."""
+    """exploited ~ step_out + cb + step_out x cb + medium_block + ball_depth, unweighted (spec section 12).
+
+    Attacking possession is not a term here: it enters through the matched strata (STRATA), not the regression.
+    """
     names = ["intercept", "step_out", "cb", "step_out_x_cb", "medium_block", "ball_depth"]
     st = df.is_step.to_numpy(float)
     cb = (df.grp == "CB").to_numpy(float)

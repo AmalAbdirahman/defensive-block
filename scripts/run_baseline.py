@@ -53,7 +53,8 @@ def build(data_dir: str, stepouts: pd.DataFrame, funnel: pd.DataFrame, anchor_kw
         c = c[c.core_visible].reset_index(drop=True) if len(c) else c
         attr["control_core"] += len(c)
         if len(c):
-            oc = outcomes.outcomes(c[KEY_COLS], TrackIndex(m.tracking), m.events)
+            oc = outcomes.outcomes(c[KEY_COLS], TrackIndex(m.tracking), m.events,
+                                   pitch_width=m.meta.get("pitch_width", 68.0))
             c = c.merge(oc[KEY + ["outcome", "outcome_reason"]], on=KEY, how="left")
             c["att_poss"] = False
             for team, idx in c.groupby("team_id").groups.items():

@@ -59,6 +59,9 @@ def vacated_corridor(step_out, back_line: pd.DataFrame, pitch_width: float = PIT
     Returns branch ('CB' or 'FB'), sign (u = sign * x), lateral band y_lo..y_hi, line_u (reference line at t,
     stepper excluded), u_max = line_u + DEPTH_TOL, and the frozen ids: left_id / right_id (CB branch, NaN for a
     touchline side) or cb_id and side (+1 or -1, the stepper's touchline) for the FB/WB branch.
+
+    Known limitation (v0.1): the FB/WB touchline is taken from the sign of the stepper's y at t, so a full-back
+    or wing-back tucked past the centre line (3 core rows in the A-League data) gets the opposite touchline.
     """
     t, team, pid = int(step_out["frame"]), step_out["team_id"], step_out["player_id"]
     s = _sign(step_out["attack_dir"])

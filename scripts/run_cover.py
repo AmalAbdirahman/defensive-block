@@ -39,8 +39,9 @@ def run(stepouts: pd.DataFrame, data_dir: str, w_cb: float, w_fb: float, verbose
         so = so.reset_index(drop=True)
         st1 = outcomes.disruption(so, m.events)
         idx = cover.TrackIndex(m.tracking)
-        cv = cover.cover(so, idx, m.events, w_cb=w_cb, w_fb=w_fb)
-        oc = outcomes.outcomes(so, idx, m.events)
+        pw = m.meta.get("pitch_width", cover.PITCH_WIDTH)
+        cv = cover.cover(so, idx, m.events, w_cb=w_cb, w_fb=w_fb, pitch_width=pw)
+        oc = outcomes.outcomes(so, idx, m.events, pitch_width=pw)
         cv_cols = [c for c in cv.columns if c not in so.columns or c in KEY]
         out = (st1.merge(oc[KEY + ["outcome", "outcome_frame", "outcome_reason"]], on=KEY, how="left")
                   .merge(cv[cv_cols], on=KEY, how="left"))

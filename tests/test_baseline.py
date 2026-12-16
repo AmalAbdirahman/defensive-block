@@ -119,3 +119,32 @@ def test_past_only_ignores_wingbacks_for_quiet_rule():
     assert len(baseline.control_anchors(bl, _so([]))) == 0  # a high wing-back blocks every primary anchor
     past = baseline.control_anchors(bl, _so([]), after_s=0.0, quiet_roles=REFERENCE_ROLES, exclude="past")
     assert len(past) == 10
+
+
+def test_attacking_in_possession_spans_inclusive_and_ignores_own_team():
+    from conftest import AWAY, make_events
+
+    ev = make_events([
+        dict(frame_start=10, frame_end=20, event_type="player_possession", player_id=21, team_id=AWAY),
+        dict(frame_start=30, frame_end=40, event_type="player_possession", player_id=LCB, team_id=HOME),
+        dict(frame_start=50, frame_end=60, event_type="off_ball_run", player_id=21, team_id=AWAY),
+    ])
+    got = baseline.attacking_in_possession(ev, HOME, [9, 10, 20, 21, 35, 55])
+    assert got.tolist() == [False, True, True, False, False, False]
+    assert baseline.attacking_in_possession(ev.iloc[0:0], HOME, [10]).tolist() == [False]
+
+
+def test_logit_terms_recovers_interaction():
+    rng = np.random.default_rng(3)
+    n = 6000
+    st, cb = rng.random(n) < 0.5, rng.random(n) < 0.4
+    med, bd = rng.random(n) < 0.4, rng.uniform(10, 50, n)
+    lin = -1.0 + 0.3 * st + 0.0 * cb + 0.8 * (st & cb) + 0.2 * med - 0.02 * bd
+    df = pd.DataFrame(dict(is_step=st, grp=np.where(cb, "CB", "FB/WB"), block=np.where(med, "medium_block", "low_block"),
+                           ball_depth=bd, exploited=rng.random(n) < 1 / (1 + np.exp(-lin))))
+    b = baseline.logit_terms(df)
+    assert abs(b["logit_step_out_x_cb"] - 0.8) < 0.3
+    assert abs(b["logit_ball_depth"] + 0.02) < 0.01
+    # Perfect separation returns NaN rather than a huge coefficient.
+    sep = df.assign(exploited=df.is_step)
+    assert np.isnan(baseline.logit_terms(sep)["logit_step_out"])

@@ -38,7 +38,8 @@ def funnel_rows(match: io.Match, so: pd.DataFrame, track: TrackIndex | None = No
         return so.assign(**{c: pd.Series(dtype=object) for c in FUNNEL_COLS})
     so = so.reset_index(drop=True)
     st1 = outcomes.disruption(so, match.events)
-    oc = outcomes.outcomes(so, track if track is not None else TrackIndex(match.tracking), match.events)
+    oc = outcomes.outcomes(so, track if track is not None else TrackIndex(match.tracking), match.events,
+                           pitch_width=match.meta.get("pitch_width", 68.0))
     key = ["match_id", "player_id", "frame"]
     return st1.merge(oc[key + ["outcome", "outcome_frame", "outcome_reason"]], on=key, how="left")
 

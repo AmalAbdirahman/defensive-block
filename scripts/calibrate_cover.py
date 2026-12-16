@@ -10,6 +10,11 @@ occupied or width_m < w. `unclear` labels are excluded from tuning and scoring a
 
 Calibration picks, per branch, the w that maximises agreement on the calibration clips; when a range of w ties,
 it takes the middle of the widest tied interval between neighbouring observed widths.
+
+The 50 clips were drawn from the v1.3 detector's sample. 13 of them (5 calibration, 8 test) are not v1.4 step-outs
+(no detected start), so they are absent from the current outputs/funnel.csv: they are listed and skipped, and
+evaluate scores the clips that remain (on v1.4: 16 of 21 test clips agree, against 21 of 29 on all 30 v1.3 clips).
+The frozen thresholds in labels/thresholds.json are not recomputed.
 """
 from __future__ import annotations
 
@@ -31,8 +36,11 @@ def load(labels_dir: Path, funnel: Path) -> pd.DataFrame:
     split = pd.read_csv(labels_dir / "cover_split.csv")
     f = pd.read_csv(funnel, usecols=KEY + ["branch", "width_m", "occupied", "clock_s", "stop_reason", "cover_role"])
     df = sheet.merge(split, on="clip_id").merge(f, on=KEY, how="left")
-    if df.branch.isna().any():
-        raise SystemExit(f"clips missing from {funnel}: {df[df.branch.isna()].clip_id.tolist()}")
+    missing = df[df.branch.isna()]
+    if len(missing):
+        print(f"WARNING: {len(missing)} clips not in {funnel} (v1.3 step-outs without a detected start), skipped: "
+              f"{missing.clip_id.tolist()} ({missing.split.value_counts().to_dict()})")
+        df = df[df.branch.notna()].copy()
     df["label"] = df.label.fillna("").str.strip().str.lower()
     bad = sorted(set(df.label) - LABELS - {""})
     if bad:
