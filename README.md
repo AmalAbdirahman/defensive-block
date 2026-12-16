@@ -2,9 +2,9 @@
 
 ## Why this question
 
-On 9 December 2026, in Arsenal v Real Madrid, a centre-back followed his striker deep into the opposition half and nobody filled the space behind him. That was a high press, outside this project's scope, but it raised a question broadcast tracking can answer: in a settled medium or low block, when a back-line defender steps out, is the move disrupted at once, and if not, is the space he leaves exploited?
+Prompted by a centre-back in Arsenal v Real Madrid (9 December 2026) who followed his striker upfield and left space behind, this asks: in a settled medium or low block, when a back-line defender steps out, is the move disrupted at once, and if not, is the space he leaves exploited?
 
-It is for analysts reviewing defensive structure who want every step-out in a match as a clip list, and for researchers who need step-outs detected reliably from broadcast tracking.
+It is for analysts reviewing defensive structure who want a clip list of every step-out, and for researchers needing reliable step-out detection from broadcast tracking.
 
 Video: link to be added.
 
@@ -33,15 +33,15 @@ Figure 1: a centre-back presses; 2.3 s later the ball enters the corridor he lef
 
 The plan led with cover; cover did not validate, and the role comparison emerged during analysis, then held in every robustness check.
 
-Centre-back step-outs cost more than holding. Against matched moments when nobody stepped out (role, block, ball depth, possession), a centre-back step-out raises exploitation within 5 s from 16.8% to 55.1%, +38.3 points (95% interval +19.5 to +54.4). Choosing those moments without looking ahead gives +24.0 (+5.2 to +41.8). For full-backs and wing-backs, +12.6 points falls to -3.9 (-12.0 to +4.3) under that check.
+Centre-back step-outs go with more exploitation than holding. Against matched moments when nobody stepped out (role, block, ball depth, possession), chosen without looking ahead, exploitation within 5 s is 54.0% after a centre-back step-out against 30.0%, +24.0 points (95% interval +5.2 to +41.8). A control that also requires the next 5 s to stay quiet gives +38.3 (+19.5 to +54.4), but it conditions on the future. Full-backs and wing-backs show no difference: -3.9 (-12.0 to +4.3), or +12.6 with the future-conditioned control.
 
-Centre-backs step out less often (5.6 against 12.2 core-visible step-outs per in-scope player-hour) and none is disrupted within 1.5 s: 0 of 50 (Wilson upper bound 7.1%), against 12.1% (6.4% to 18.4%) for full-backs and wing-backs. Not by hanging back: they step out closer to the ball (median 3.4 m against 5.7 m) and press as often (86.0% against 86.5%), yet disrupt none of those presses (0 of 43, against 17 of 122, 13.9%).
+Centre-backs step out less often (5.6 against 12.2 per in-scope player-hour) and none is disrupted within 1.5 s: 0 of 50 (Wilson upper bound 7.1%), against 12.1% (6.4% to 18.4%) for full-backs and wing-backs. Not by hanging back: they step out closer to the ball (median 3.4 m against 5.7 m) and press as often (86.0% against 86.5%), yet disrupt none of those presses (0 of 43, against 17 of 122, 13.9%).
 
 Among non-disrupted step-outs, a centre-back's corridor is exploited in 54.0% of cases against 30.6%, a gap of 23.4 points (6.0 to 39.6). The odds ratio is 2.68 (1.26 to 5.53) controlling for block, and 2.33 (1.21 to 4.80) adding ball depth. The gap appears in low (55.9% against 32.2%) and medium blocks (50.0% against 27.0%).
 
 ![Figure 2: the role funnel](figures/fig2_role_funnel.png)
 
-Corridor geometry does not explain it: centre-back corridors are narrower (16.0 m against 24.0 m), yet the ball enters them first in 30.0% of cases against 14.5%, and shots or line-breaking passes follow in 12.0% against 4.0%.
+Corridor geometry does not explain it: centre-back corridors are narrower (16.0 m against 24.0 m), yet the ball enters them first in 30.0% against 14.5%, and shots or line-breaking passes follow in 12.0% against 4.0%.
 
 ## Robustness
 
@@ -49,11 +49,11 @@ Both role differences hold in all 9 cells of a threshold grid (step-out 3.5 to 5
 
 ## Exploratory: cover
 
-`cover.cover` asks whether team-mates fill the vacated corridor. It did not validate: a static width threshold called every centre-back step-out covered, and agreement on unseen clips was 21 of 29. Simpler measures invert (exploitation 71% when a team-mate occupied the corridor, 33% when nobody did), because defenders fill the corridor when the attack heads there.
+`cover.cover` asks whether team-mates fill the vacated corridor. It did not validate: a static width threshold called every centre-back step-out covered, and agreement on unseen clips was 21 of 29. Occupied corridors were exploited more (71% against 33%), likely because defenders fill a corridor when the attack heads there.
 
 ## Limits
 
-Broadcast tracking misses off-screen players; results cover the core-visible sample. The baseline is matched on role, block, ball depth and possession only. Labels come from tracking animations, not video; recall is not measured. Results are associations from one league and 20 matches.
+Broadcast tracking misses off-screen players; results cover the core-visible sample. Step-outs happen in busier moments than the controls, and the matching does not capture that, so part of the gap may reflect the situation rather than the step. Labels come from tracking animations, not video; recall is not measured. Results are associations from one league and 20 matches.
 
 ## Reproduce
 
@@ -78,4 +78,4 @@ The report lists every step-out in a match with clock, player, type, disruption 
 
 ## Open source
 
-Dependencies: numpy, pandas, matplotlib and mplsoccer; pytest and jupyter for development. Data: SkillCorner open data (github.com/SkillCorner/opendata). Next step: a pull request to kloppy so its SkillCorner loader preserves `is_detected`, which the visibility rule needs. Roadmap: the midfield line, lateral shifting and a validated cover measure. MIT licence (`LICENSE.md`).
+Dependencies: numpy, pandas, matplotlib and mplsoccer; pytest and jupyter for development. Data: SkillCorner open data (github.com/SkillCorner/opendata). Next step: a pull request to kloppy so its SkillCorner loader preserves `is_detected`, which the visibility rule needs. Roadmap: a validated cover measure and the midfield line. MIT licence (`LICENSE.md`).

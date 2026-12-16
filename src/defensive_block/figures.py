@@ -56,7 +56,7 @@ def figure_step_out(match: Match, step_out, path, outcome_frame: float | None = 
     pitch = Pitch(pitch_type="skillcorner", pitch_length=L, pitch_width=W, pitch_color=SURFACE,
                   line_color="#9a9a9a", linewidth=1)
     fig, ax = pitch.draw(figsize=(8, 6.4))
-    ax.set_xlim(-L / 2 - 2, 8)
+    ax.set_xlim(-L / 2 - 2, 11)  # past the centre circle (radius 9.15 m)
 
     # Frozen corridor: own goal line to the reference line + tolerance, between its lateral edges.
     ya, yb = sorted([corr["y_lo"] * s, corr["y_hi"] * s])
