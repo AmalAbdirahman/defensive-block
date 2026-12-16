@@ -30,6 +30,7 @@ class Match:
               z, possession_group and possession_player_id; player rows leave those empty. role is the player's
               role from the match file (fixed per player per match), empty for the ball.
     events, phases: the raw CSVs. Phases cover frame_start <= frame < frame_end.
+    clock: game clock in seconds per frame (index frame), from the tracking timestamp; None when unknown.
     """
 
     match_id: int
@@ -39,6 +40,7 @@ class Match:
     events: pd.DataFrame
     phases: pd.DataFrame
     attrition: list = field(default_factory=list)
+    clock: pd.Series | None = None
 
 
 def match_dir(match_id: int | str, data_dir: str | Path = "data") -> Path:
@@ -73,8 +75,18 @@ def _players_table(raw: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["player_id", "team_id", "role", "short_name", "start_frame", "end_frame"])
 
 
-def _read_tracking(path: Path, team_of: dict[int, int]) -> tuple[pd.DataFrame, dict]:
+def parse_timestamp(ts) -> float:
+    """'HH:MM:SS.ss' (SkillCorner tracking timestamp, game clock) to seconds; NaN when missing or malformed."""
+    try:
+        h, m, sec = str(ts).split(":")
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+    except (ValueError, AttributeError):
+        return float("nan")
+
+
+def _read_tracking(path: Path, team_of: dict[int, int]) -> tuple[pd.DataFrame, dict, pd.Series]:
     rows = []
+    clock = {}
     n_lines = n_no_period = 0
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -85,6 +97,7 @@ def _read_tracking(path: Path, team_of: dict[int, int]) -> tuple[pd.DataFrame, d
                 n_no_period += 1
                 continue
             fr = r["frame"]
+            clock[fr] = parse_timestamp(r.get("timestamp"))
             for p in r.get("player_data") or []:
                 pid = p["player_id"]
                 rows.append((fr, period, pid, team_of.get(pid), p["x"], p["y"], None, p["is_detected"], None, None))
@@ -101,7 +114,7 @@ def _read_tracking(path: Path, team_of: dict[int, int]) -> tuple[pd.DataFrame, d
     df["possession_group"] = df["possession_group"].astype("category")
     info = dict(step="tracking_frames", before=n_lines, after=n_lines - n_no_period,
                 reason="frames with no period (before kick-off / between halves)")
-    return df, info
+    return df, info, pd.Series(clock, name="clock_s", dtype=float).rename_axis("frame")
 
 
 def load_match(match_id: int | str, data_dir: str | Path = "data") -> Match:
@@ -111,7 +124,7 @@ def load_match(match_id: int | str, data_dir: str | Path = "data") -> Match:
         raw = json.load(f)
     players = _players_table(raw)
     team_of = {int(p["id"]): int(p["team_id"]) for p in raw["players"]}
-    tracking, info = _read_tracking(d / f"{mid}_tracking_extrapolated.jsonl", team_of)
+    tracking, info, clock = _read_tracking(d / f"{mid}_tracking_extrapolated.jsonl", team_of)
     role_of = {int(p["id"]): p["player_role"]["acronym"] for p in raw["players"]}
     tracking["role"] = tracking["player_id"].map(role_of)
     log.info("%s: %s", mid, info)
@@ -129,4 +142,4 @@ def load_match(match_id: int | str, data_dir: str | Path = "data") -> Match:
         fps=FPS,
     )
     return Match(match_id=mid, meta=meta, players=players, tracking=tracking, events=events, phases=phases,
-                 attrition=[info])
+                 attrition=[info], clock=clock)
