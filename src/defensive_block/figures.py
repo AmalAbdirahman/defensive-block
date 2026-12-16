@@ -62,7 +62,9 @@ def figure_step_out(match: Match, step_out, path, outcome_frame: float | None = 
     ya, yb = sorted([corr["y_lo"] * s, corr["y_hi"] * s])
     ax.fill_between([-L / 2, corr["u_max"]], ya, yb, color=BLUE, alpha=0.13, lw=0, zorder=1)
     ax.plot([-L / 2, corr["u_max"], corr["u_max"], -L / 2], [ya, ya, yb, yb], color=BLUE, lw=1.2, alpha=0.6, zorder=1)
-    ax.text(-L / 2 + 1, yb - 1, "vacated corridor (frozen at t)", color=INK_2, fontsize=9, va="top", zorder=6)
+    # Label just below the corridor, inside the penalty box, clear of the box lines and the arc.
+    ax.text(-L / 2 + 1, ya - 0.8, "vacated corridor", color=INK_2, fontsize=9, va="top", zorder=6,
+            path_effects=HALO)
 
     # Reference line at t (stepper excluded).
     ax.plot([corr["line_u"]] * 2, [-W / 2, W / 2], ls="--", color=INK_2, lw=1.2, zorder=2)
@@ -79,8 +81,10 @@ def figure_step_out(match: Match, step_out, path, outcome_frame: float | None = 
         end = b.iloc[-1]
         ax.scatter([end.x * s], [end.y * s], marker="*", s=260, color=INK, edgecolors=SURFACE, lw=1, zorder=7)
         label = OUTCOME_LABEL.get(outcome_reason, outcome_reason or "outcome")
-        ax.annotate(f"{label}, +{(f1 - t) / FPS:.1f} s", (end.x * s, end.y * s), xytext=(12, -22),
-                    textcoords="offset points", fontsize=9, color=INK, zorder=8, path_effects=HALO)
+        # Callout in open space below the corridor, clear of the centre circle and the ball path.
+        ax.annotate(f"{label}, +{(f1 - t) / FPS:.1f} s", (end.x * s, end.y * s), xytext=(8, -60),
+                    textcoords="offset points", ha="left", va="top", fontsize=9, color=INK, zorder=8,
+                    path_effects=HALO, arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.8, shrinkB=7))
 
     def dots(g, colour, size=95):
         det = g.is_detected.to_numpy(bool)
@@ -103,10 +107,14 @@ def figure_step_out(match: Match, step_out, path, outcome_frame: float | None = 
                     ha="center" if not bold else "right", fontsize=8.5 if not bold else 9.5,
                     fontweight="bold" if bold else "normal", color=INK, zorder=8, path_effects=HALO)
 
-    ax.set_title(title or f"{step_out['role']} step-out, {str(step_out.get('block', '')).replace('_', ' ')}",
+    kind = step_out.get("type")
+    kind = f" ({kind})" if isinstance(kind, str) and kind in ("press", "mark") else ""
+    ax.set_title(title or f"{step_out['role']} step-out{kind}, {str(step_out.get('block', '')).replace('_', ' ')}",
                  fontsize=12, color=INK, loc="left")
     ax.text(-L / 2, -W / 2 - 1.5, "blue: defending team (solid line: stepper's last 2 s)   orange: attackers\n"
-            "hollow: not detected   dotted: ball after t   star: outcome", fontsize=7.5, color=INK_2, va="top",
+            "hollow: not detected   dotted: ball after t   star: outcome\n"
+            "shaded: corridor frozen at t, runs to the goal line; an entry anywhere in it counts",
+            fontsize=7.5, color=INK_2, va="top",
             linespacing=1.4)
     fig.savefig(path, dpi=dpi, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from conftest import BASE_DEPTH, LCB, build_match, ramp
 from defensive_block import robustness
@@ -73,3 +74,23 @@ def test_role_funnel_stats_rates():
     assert s["disruption_CB"] == 0 and s["disruption_FB/WB"] == 1 / 3
     assert s["exploited_CB"] == 0.5 and s["exploited_FB/WB"] == 0.5  # disrupted FB row excluded
     assert s["exploited_gap_CB_minus_FBWB"] == 0
+
+
+def test_logistic_ball_depth_recovers_coefficients_and_skips_disrupted():
+    rng = np.random.default_rng(1)
+    n = 4000
+    cb = rng.random(n) < 0.3
+    med = rng.random(n) < 0.4
+    bd = rng.uniform(10, 50, n)
+    lin = -1.0 + 1.0 * cb - 0.3 * med + 0.02 * bd
+    y = rng.random(n) < 1 / (1 + np.exp(-lin))
+    df = pd.DataFrame(dict(role_group=np.where(cb, "CB", "FB"), block=np.where(med, "medium_block", "low_block"),
+                           ball_depth=bd, outcome=np.where(y, "exploited", "held_or_recycled"), disrupted=False))
+    b = robustness.logistic_ball_depth(df)
+    assert b["CB"] == pytest.approx(1.0, abs=0.2)
+    assert b["ball_depth"] == pytest.approx(0.02, abs=0.01)
+    # Disrupted rows are ignored, even when they would flip the CB effect.
+    noise = df[df.role_group == "CB"].assign(disrupted=True, outcome="held_or_recycled")
+    assert robustness.logistic_ball_depth(pd.concat([df, noise]))["CB"] == pytest.approx(b["CB"])
+    # Missing ball depth is dropped, not imputed.
+    assert np.isfinite(robustness.logistic_ball_depth(df.assign(ball_depth=df.ball_depth.where(df.index % 10 > 0)))["CB"])

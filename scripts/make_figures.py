@@ -4,7 +4,8 @@
   figures/fig1_candidates/<match>_<player>_<frame>.png   Figure 1 candidates (pick one, copy to figures/fig1_step_out.png)
   figures/fig2_role_funnel.png                           Figure 2
 
-Needs outputs/funnel.csv (scripts/run_cover.py) and outputs/robustness/bootstrap.csv (scripts/run_robustness.py).
+Needs outputs/funnel.csv (scripts/run_cover.py), outputs/stepout_type.csv (scripts/run_stepout_type.py)
+and outputs/robustness/bootstrap.csv (scripts/run_robustness.py).
 Usage: python scripts/make_figures.py [--data-dir data] [--pick MATCH:PLAYER:FRAME]
 """
 from __future__ import annotations
@@ -39,7 +40,9 @@ def main() -> int:
     res = figures.funnel_results(funnel, boot, note=NOTE)
     print("Figure 2:", figures.figure_funnel(res, out / "fig2_role_funnel.png"))
 
-    rows = funnel.set_index(["match_id", "player_id", "frame"])
+    key_cols = ["match_id", "player_id", "frame"]
+    types = pd.read_csv("outputs/stepout_type.csv")[key_cols + ["type"]]  # scripts/run_stepout_type.py
+    rows = funnel.merge(types, on=key_cols, how="left").set_index(key_cols)
     for key in CANDIDATES:
         if key not in rows.index:
             print(f"candidate {key} not in outputs/funnel.csv", file=sys.stderr)

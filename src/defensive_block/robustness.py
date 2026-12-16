@@ -154,6 +154,24 @@ def logistic(df: pd.DataFrame, iters: int = 50) -> dict:
     return dict.fromkeys(names, np.nan) if b is None else dict(zip(names, b))
 
 
+
+def logistic_ball_depth(df: pd.DataFrame, iters: int = 50) -> dict:
+    """Spec section 15: exploited ~ CB + medium_block + ball_depth (metres from the defending goal at t, linear),
+    non-disrupted rows only; rows with missing ball_depth are dropped (count logged). Log-odds coefficients;
+    NaN if the fit fails or separates."""
+    names = ["intercept", "CB", "medium_block", "ball_depth"]
+    d = df[~_as_bool(df.disrupted)]
+    n0 = len(d)
+    d = d[d.ball_depth.notna()]
+    if len(d) < n0:
+        log.info("logistic_ball_depth: dropped %d rows with missing ball_depth", n0 - len(d))
+    if d.empty:
+        return dict.fromkeys(names, np.nan)
+    X = np.column_stack([np.ones(len(d)), (d.role_group == "CB").to_numpy(float),
+                         (d.block == "medium_block").to_numpy(float), d.ball_depth.to_numpy(float)])
+    b = fit_logit(X, d.outcome.eq("exploited").to_numpy(float), iters)
+    return dict.fromkeys(names, np.nan) if b is None else dict(zip(names, b))
+
 # ---------------------------------------------------------------- resampling
 
 

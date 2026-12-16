@@ -24,7 +24,9 @@ HEAD = ["disruption_CB", "disruption_FB/WB", "disruption_gap_CB_minus_FBWB",
 
 
 def stats(df: pd.DataFrame) -> dict:
-    return {**rb.role_funnel_stats(df), **{f"logit_{k}": v for k, v in rb.logistic(df).items()}}
+    bd = rb.logistic_ball_depth(df)  # spec section 15
+    return {**rb.role_funnel_stats(df), **{f"logit_{k}": v for k, v in rb.logistic(df).items()},
+            **{f"logit_bd_{k}": v for k, v in bd.items()}, "or_bd_CB": float(np.exp(bd["CB"]))}
 
 
 def direction(df: pd.DataFrame) -> pd.Series:
@@ -73,6 +75,9 @@ def run(data_dir: str, out: Path, n_boot: int, seed: int) -> dict:
     print(f"\n== 3. Match-cluster bootstrap, core v1.4 (n = {len(core)}, {core.match_id.nunique()} matches, "
           f"{n_boot} resamples, seed {seed}) ==")
     print(boot.round(3).to_string(index=False))
+    o = boot.set_index("stat").loc["or_bd_CB"]
+    print(f"CB odds ratio, block and ball depth controlled (spec 15): {o.estimate:.2f} ({o.lo:.2f} to {o.hi:.2f}); "
+          f"failed or separated resamples: {n_boot - int(o.n_valid)}")
     print("\n== 4. Leave-one-team-out (team's step-outs as defender removed) ==")
     print(fmt(loto, ["team_left_out", "n_removed"] + HEAD))
     for c in ["disruption_gap_CB_minus_FBWB", "exploited_gap_CB_minus_FBWB"]:
